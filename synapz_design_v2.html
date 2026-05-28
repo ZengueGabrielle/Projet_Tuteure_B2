@@ -1,0 +1,4509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synapz — Design System & Screens (v1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================
+     SYNAPZ — Design tokens (Palette Cognition Douce)
+     ============================================ */
+  :root {
+    /* Core palette */
+    --violet: #6D597A;
+    --violet-deep: #5A4866;
+    --violet-mid: #9B89A8;
+    --violet-soft: #EDE8F0;
+    --violet-tint: #F5F1F7;
+
+    --blue: #6E8894;
+    --blue-deep: #56707C;
+    --blue-soft: #EDF2F4;
+    --blue-tint: #F4F7F8;
+
+    --celadon: #A2B997;
+    --celadon-deep: #7A9E6A;
+    --celadon-soft: #EDF2EA;
+    --celadon-tint: #F4F7F0;
+
+    --parchemin: #F7F5F0;
+    --parchemin-warm: #FAF8F3;
+    --ink: #2B2D42;
+    --ink-soft: #4A4D63;
+    --sand: #E2DEC3;
+    --sand-light: #EDEADB;
+    --sand-dark: #C8C4A8;
+
+    --white: #FFFFFF;
+    --muted: #8B8B98;
+    --muted-light: #B5B5BE;
+
+    --warn-bg: #FFF5E8;
+    --warn-border: #E8B870;
+    --warn-text: #8A5A20;
+
+    --err-bg: #FBEEEE;
+    --err-border: #D89797;
+    --err-text: #8A3A3A;
+
+    /* Effects */
+    --radius-sm: 10px;
+    --radius: 16px;
+    --radius-lg: 22px;
+    --radius-xl: 28px;
+
+    --shadow-xs: 0 1px 2px rgba(43,45,66,0.04);
+    --shadow-sm: 0 2px 8px rgba(43,45,66,0.06);
+    --shadow-md: 0 6px 20px rgba(43,45,66,0.08);
+    --shadow-lg: 0 14px 40px rgba(43,45,66,0.12);
+    --shadow-violet: 0 8px 24px rgba(109,89,122,0.18);
+    --shadow-celadon: 0 6px 18px rgba(162,185,151,0.25);
+
+    --gradient-violet: linear-gradient(135deg, #7A6589 0%, #6D597A 60%, #5A4866 100%);
+    --gradient-violet-soft: linear-gradient(135deg, #EDE8F0 0%, #F5F1F7 100%);
+    --gradient-blue-violet: linear-gradient(135deg, #6E8894 0%, #6D597A 100%);
+    --gradient-celadon: linear-gradient(135deg, #B5C9AB 0%, #A2B997 60%, #7A9E6A 100%);
+    --gradient-bg: linear-gradient(180deg, #FAF8F3 0%, #F7F5F0 100%);
+
+    /* iPhone 14 Pro Max */
+    --device-w: 430px;
+    --device-h: 932px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+  html, body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #E8E5DD;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(109,89,122,0.06) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(162,185,151,0.05) 0%, transparent 40%);
+    color: var(--ink);
+    line-height: 1.5;
+    overflow-x: auto;
+  }
+
+  .display-font { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.01em; }
+
+  /* ============================================
+     PAGE LAYOUT
+     ============================================ */
+  .page-header {
+    padding: 60px 60px 40px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .page-header .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding: 8px 18px;
+    background: var(--white);
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--violet);
+  }
+  .page-header .brand::before {
+    content: '';
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--celadon-deep);
+    box-shadow: 0 0 0 4px rgba(122,158,106,0.2);
+  }
+  .page-header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 64px;
+    font-weight: 500;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 16px;
+    letter-spacing: -0.03em;
+  }
+  .page-header h1 em {
+    font-style: italic;
+    color: var(--violet);
+    font-weight: 400;
+  }
+  .page-header p {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .section-label {
+    max-width: 1200px;
+    margin: 60px auto 32px;
+    padding: 0 60px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-label .num {
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--violet);
+    letter-spacing: 0.15em;
+  }
+  .section-label .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--sand) 0%, transparent 100%);
+  }
+  .section-label h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  /* ============================================
+     DESIGN SYSTEM PANEL
+     ============================================ */
+  .system-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px 40px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+  }
+
+  .ds-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(226,222,195,0.5);
+  }
+  .ds-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+
+  .palette { grid-column: span 8; }
+  .swatch-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .swatch { display: flex; flex-direction: column; gap: 8px; }
+  .swatch-color { aspect-ratio: 1.4; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(43,45,66,0.04); }
+  .swatch-name { font-size: 12px; font-weight: 600; color: var(--ink); }
+  .swatch-hex { font-size: 11px; color: var(--muted); font-family: 'Inter', monospace; letter-spacing: 0.02em; }
+
+  .typo { grid-column: span 4; }
+  .typo-row { padding: 12px 0; border-bottom: 1px solid var(--sand-light); }
+  .typo-row:last-child { border-bottom: none; }
+  .typo-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .typo-sample-display { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 500; color: var(--ink); line-height: 1; }
+  .typo-sample-body { font-family: 'Inter', sans-serif; font-size: 16px; color: var(--ink); }
+
+  /* ============================================
+     SCREENS GRID
+     ============================================ */
+  .screens-area {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 20px 60px 100px;
+  }
+  .screens-grid {
+    display: grid;
+    grid-template-columns: repeat(3, var(--device-w));
+    gap: 64px 48px;
+    justify-content: center;
+    margin: 0 auto;
+    width: max-content;
+  }
+
+  /* ============================================
+     PHONE FRAME (iPhone 14 Pro Max)
+     ============================================ */
+  .phone {
+    width: var(--device-w);
+    position: relative;
+  }
+  .phone-label {
+    text-align: center;
+    margin-bottom: 16px;
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .phone-label strong {
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--ink);
+    text-transform: none;
+    letter-spacing: -0.01em;
+    margin-top: 4px;
+  }
+  .phone-body {
+    width: var(--device-w);
+    height: var(--device-h);
+    background: #0F1015;
+    border-radius: 56px;
+    padding: 11px;
+    box-shadow:
+      0 0 0 2px #2A2C35,
+      0 30px 80px -20px rgba(43,45,66,0.35),
+      0 12px 30px -10px rgba(43,45,66,0.2);
+    position: relative;
+  }
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    background: var(--parchemin);
+    border-radius: 46px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  /* Dynamic Island */
+  .dynamic-island {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 124px;
+    height: 36px;
+    background: #0F1015;
+    border-radius: 22px;
+    z-index: 100;
+  }
+  /* Status bar */
+  .status-bar {
+    height: 54px;
+    padding: 18px 30px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+  .status-icons { display: flex; gap: 6px; align-items: center; }
+  .status-icons svg { width: 16px; height: 16px; }
+
+  /* Home indicator */
+  .home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 5px;
+    background: rgba(43,45,66,0.35);
+    border-radius: 3px;
+    z-index: 100;
+  }
+
+  /* ============================================
+     APP SHELL
+     ============================================ */
+  .app-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--gradient-bg);
+    position: relative;
+  }
+  .app-content::-webkit-scrollbar { display: none; }
+
+  .app-header {
+    padding: 8px 24px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+  }
+  .app-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .app-logo .dot {
+    width: 8px; height: 8px;
+    background: var(--celadon-deep);
+    border-radius: 50%;
+    margin-top: 8px;
+  }
+  .app-header-icons { display: flex; gap: 14px; }
+  .icon-btn {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: var(--white);
+    border: 1px solid rgba(226,222,195,0.6);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .icon-btn:hover { color: var(--violet); transform: translateY(-1px); }
+  .icon-btn svg { width: 20px; height: 20px; }
+  .icon-btn .badge {
+    position: absolute;
+    top: -2px; right: -2px;
+    width: 8px; height: 8px;
+    background: var(--celadon-deep);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--parchemin);
+  }
+  .icon-btn { position: relative; }
+
+  .scroll-area {
+    padding: 8px 20px 100px;
+    flex: 1;
+  }
+
+  /* ============================================
+     COMPONENTS
+     ============================================ */
+  .greeting-block { margin: 8px 4px 20px; }
+  .greeting-block .hi {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .greeting-block .hi em { font-style: italic; color: var(--violet); }
+  .greeting-block .sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* Avatar / IA bubble */
+  .ai-bubble {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    border: 1px solid rgba(226,222,195,0.5);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .ai-bubble::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 100px; height: 100px;
+    background: radial-gradient(circle, rgba(162,185,151,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .ai-avatar {
+    width: 48px; height: 48px;
+    border-radius: 16px;
+    background: var(--gradient-violet);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-violet);
+    position: relative;
+    overflow: hidden;
+  }
+  .ai-avatar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2), transparent 60%);
+  }
+  .ai-avatar svg { width: 26px; height: 26px; color: white; z-index: 1; }
+  .ai-bubble .text {
+    flex: 1;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.55;
+    z-index: 1;
+  }
+  .ai-bubble .text strong { color: var(--violet); font-weight: 600; }
+  .ai-bubble .ai-tag {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--violet);
+    font-weight: 600;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  /* Stats trio */
+  .stats-trio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px 12px;
+    text-align: center;
+    border: 1px solid rgba(226,222,195,0.5);
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card.violet { background: linear-gradient(160deg, #FFFFFF 0%, var(--violet-tint) 100%); }
+  .stat-card.blue { background: linear-gradient(160deg, #FFFFFF 0%, var(--blue-tint) 100%); }
+  .stat-card.celadon { background: linear-gradient(160deg, #FFFFFF 0%, var(--celadon-tint) 100%); }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .stat-card.violet .stat-num { color: var(--violet); }
+  .stat-card.blue .stat-num { color: var(--blue-deep); }
+  .stat-card.celadon .stat-num { color: var(--celadon-deep); }
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.3;
+  }
+
+  /* Generic card */
+  .card-block {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 18px;
+    border: 1px solid rgba(226,222,195,0.5);
+    box-shadow: var(--shadow-xs);
+    margin-bottom: 16px;
+  }
+  .card-block-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .card-block-title h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .card-block-title .meta {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* Heatmap */
+  .heatmap {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 3px;
+    padding: 4px 0;
+  }
+  .hm-cell { aspect-ratio: 1; border-radius: 3px; }
+  .hm-0 { background: var(--sand-light); }
+  .hm-1 { background: #D4DFCA; }
+  .hm-2 { background: var(--celadon); }
+  .hm-3 { background: var(--celadon-deep); }
+  .hm-4 { background: #567A47; }
+  .hm-legend {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .hm-legend .lab { margin-right: 4px; }
+  .hm-swatch { width: 10px; height: 10px; border-radius: 2px; }
+
+  /* Subject items */
+  .subject-list { display: flex; flex-direction: column; gap: 10px; }
+  .subject-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--parchemin-warm);
+    border-radius: 14px;
+    border: 1px solid rgba(226,222,195,0.4);
+  }
+  .subject-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .subject-icon svg { width: 18px; height: 18px; color: white; }
+  .subject-info { flex: 1; min-width: 0; }
+  .subject-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .subject-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .progress-pill {
+    background: var(--sand-light);
+    border-radius: 100px;
+    height: 6px;
+    width: 50px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .progress-pill-fill {
+    height: 100%;
+    border-radius: 100px;
+  }
+
+  /* Bottom nav */
+  .bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(226,222,195,0.6);
+    display: flex;
+    padding: 8px 12px 22px;
+    z-index: 10;
+  }
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 500;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px 4px;
+    border-radius: 10px;
+  }
+  .nav-item svg { width: 22px; height: 22px; }
+  .nav-item.active { color: var(--violet); }
+  .nav-item.active .nav-icon-wrap {
+    background: var(--violet-soft);
+  }
+  .nav-icon-wrap {
+    width: 44px; height: 28px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+
+  /* ============================================
+     SCREEN 1: SPLASH / LOADING
+     ============================================ */
+  .splash-screen {
+    background: var(--gradient-violet);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .splash-screen::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(162,185,151,0.3) 0%, transparent 60%);
+    border-radius: 50%;
+    top: -200px; right: -200px;
+  }
+  .splash-screen::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(247,245,240,0.15) 0%, transparent 60%);
+    border-radius: 50%;
+    bottom: -100px; left: -100px;
+  }
+  .splash-logo {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+  .splash-mark {
+    width: 96px; height: 96px;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 32px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    position: relative;
+  }
+  .splash-mark svg { width: 52px; height: 52px; color: var(--parchemin); }
+  .splash-mark::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 28px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.4), transparent 50%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    padding: 1px;
+    pointer-events: none;
+  }
+  .splash-title {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 500;
+    color: var(--parchemin);
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .splash-title em {
+    font-style: italic;
+    color: var(--celadon);
+  }
+  .splash-sub {
+    font-size: 14px;
+    color: rgba(247,245,240,0.7);
+    letter-spacing: 0.05em;
+  }
+  .splash-loader {
+    position: absolute;
+    bottom: 100px;
+    z-index: 2;
+    width: 200px;
+    height: 4px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .splash-loader-fill {
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--celadon) 0%, var(--celadon-deep) 100%);
+    border-radius: 100px;
+    box-shadow: 0 0 12px rgba(162,185,151,0.6);
+  }
+  .splash-version {
+    position: absolute;
+    bottom: 50px;
+    z-index: 2;
+    font-size: 11px;
+    color: rgba(247,245,240,0.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ============================================
+     SCREEN 2: SIGN UP
+     ============================================ */
+  .auth-screen { padding: 8px 28px 40px; }
+  .auth-back {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: var(--white);
+    border: 1px solid rgba(226,222,195,0.6);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink);
+    margin: 8px 0 32px;
+    box-shadow: var(--shadow-xs);
+  }
+  .auth-back svg { width: 18px; height: 18px; }
+  .auth-title {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  .auth-title em {
+    font-style: italic;
+    color: var(--violet);
+  }
+  .auth-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 32px;
+    line-height: 1.5;
+  }
+  .form-field { margin-bottom: 16px; }
+  .form-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    display: block;
+    letter-spacing: 0.02em;
+  }
+  .form-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .form-input {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--sand);
+    border-radius: 14px;
+    padding: 14px 16px 14px 44px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    transition: all 0.2s;
+  }
+  .form-input:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 4px var(--violet-soft); }
+  .form-input::placeholder { color: var(--muted-light); }
+  .form-icon {
+    position: absolute;
+    left: 14px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .form-icon svg { width: 18px; height: 18px; }
+  .form-eye {
+    position: absolute;
+    right: 14px;
+    color: var(--muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .form-eye svg { width: 18px; height: 18px; }
+
+  .btn-primary {
+    background: var(--gradient-violet);
+    color: var(--white);
+    border: none;
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: var(--shadow-violet);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.2s;
+    letter-spacing: -0.01em;
+  }
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-primary svg { width: 18px; height: 18px; }
+
+  .btn-secondary {
+    background: var(--white);
+    color: var(--ink);
+    border: 1px solid var(--sand);
+    border-radius: 14px;
+    padding: 14px 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn-secondary svg { width: 18px; height: 18px; }
+
+  .auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .auth-divider::before, .auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--sand);
+  }
+  .auth-footer {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .auth-footer a {
+    color: var(--violet);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0 8px;
+  }
+  .check-box {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    border: 1.5px solid var(--violet);
+    background: var(--violet-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .check-box svg { width: 14px; height: 14px; color: var(--violet); }
+  .check-text {
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+  .check-text a { color: var(--violet); font-weight: 600; }
+
+  /* ============================================
+     SCREEN 3: ONBOARDING
+     ============================================ */
+  .onboard-progress {
+    display: flex;
+    gap: 6px;
+    padding: 8px 24px 0;
+  }
+  .progress-step {
+    flex: 1;
+    height: 4px;
+    border-radius: 100px;
+    background: var(--sand-light);
+  }
+  .progress-step.done { background: var(--celadon-deep); }
+  .progress-step.active { background: var(--violet); }
+
+  .onboard-content { padding: 30px 24px 24px; }
+  .onboard-title {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .onboard-title em { font-style: italic; color: var(--violet); }
+  .onboard-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  .filiere-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .filiere-tile {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 18px 14px;
+    border: 1.5px solid var(--sand);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .filiere-tile.selected {
+    border-color: var(--violet);
+    background: var(--violet-tint);
+    box-shadow: 0 8px 20px -8px rgba(109,89,122,0.25);
+  }
+  .filiere-tile.selected::after {
+    content: '';
+    position: absolute;
+    top: 10px; right: 10px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--violet);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+    background-size: 12px;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .filiere-icon {
+    width: 40px; height: 40px;
+    margin: 0 auto 10px;
+    border-radius: 12px;
+    background: var(--violet-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--violet);
+  }
+  .filiere-tile.selected .filiere-icon {
+    background: var(--violet);
+    color: var(--white);
+  }
+  .filiere-icon svg { width: 22px; height: 22px; }
+  .filiere-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .level-segment {
+    display: flex;
+    background: var(--white);
+    border-radius: 14px;
+    padding: 4px;
+    border: 1px solid var(--sand);
+    margin-bottom: 28px;
+  }
+  .level-opt {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .level-opt.on {
+    background: var(--violet);
+    color: var(--white);
+    box-shadow: var(--shadow-violet);
+  }
+
+  .skill-meter { margin-bottom: 28px; }
+  .skill-meter-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  .skill-dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .skill-dot {
+    width: 32px; height: 6px;
+    border-radius: 100px;
+    background: var(--sand-light);
+  }
+  .skill-dot.on {
+    background: var(--celadon-deep);
+  }
+  .skill-tag {
+    margin-left: auto;
+    background: var(--celadon-soft);
+    color: var(--celadon-deep);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  /* ============================================
+     SCREEN 4: HOME / DASHBOARD
+     ============================================ */
+
+  /* ============================================
+     SCREEN 5: FLASHCARD
+     ============================================ */
+  .fc-header {
+    padding: 8px 20px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .fc-progress-text {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .fc-progress-text strong { color: var(--ink); }
+
+  .fc-streak {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--celadon-soft);
+    border-radius: 100px;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: var(--celadon-deep);
+    font-weight: 600;
+  }
+  .fc-streak svg { width: 14px; height: 14px; }
+
+  .fc-container { padding: 0 20px; }
+
+  .fc-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 12px;
+  }
+  .fc-subject-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+  .fc-subject-tag .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--celadon-deep);
+  }
+  .fc-box-tag {
+    color: var(--violet);
+    background: var(--violet-soft);
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-weight: 600;
+  }
+
+  .flashcard {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 32px 24px;
+    border: 1px solid rgba(226,222,195,0.5);
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .flashcard::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 140px; height: 140px;
+    background: radial-gradient(circle, rgba(109,89,122,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .flashcard::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 140px; height: 140px;
+    background: radial-gradient(circle, rgba(162,185,151,0.10) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .fc-side {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--violet-mid);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    z-index: 1;
+  }
+  .fc-question {
+    font-family: 'Fraunces', serif;
+    font-size: 21px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.45;
+    z-index: 1;
+    letter-spacing: -0.01em;
+  }
+  .fc-hint {
+    margin-top: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: auto;
+    margin-right: auto;
+    z-index: 1;
+  }
+  .fc-hint svg { width: 14px; height: 14px; }
+
+  .fc-difficulty-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .fc-btn {
+    padding: 14px 12px;
+    border-radius: 14px;
+    border: 1.5px solid;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    text-align: left;
+  }
+  .fc-btn .lab { font-size: 11px; opacity: 0.7; font-weight: 500; }
+  .fc-easy { color: var(--celadon-deep); border-color: var(--celadon); background: var(--celadon-soft); }
+  .fc-good { color: var(--blue-deep); border-color: var(--blue); background: var(--blue-soft); }
+  .fc-hard { color: var(--warn-text); border-color: var(--warn-border); background: var(--warn-bg); }
+  .fc-again { color: var(--err-text); border-color: var(--err-border); background: var(--err-bg); }
+
+  /* ============================================
+     SCREEN 6: DIAGNOSTIC
+     ============================================ */
+  .diag-header {
+    padding: 8px 24px 20px;
+  }
+  .diag-stage {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .diag-stage-num {
+    background: var(--violet);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+  .diag-stage-text {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .diag-stage-text strong { color: var(--ink); }
+  .timer-bar {
+    height: 6px;
+    background: var(--sand-light);
+    border-radius: 100px;
+    overflow: hidden;
+    position: relative;
+  }
+  .timer-fill {
+    height: 100%;
+    width: 64%;
+    background: linear-gradient(90deg, var(--violet) 0%, var(--violet-mid) 100%);
+    border-radius: 100px;
+  }
+  .timer-time {
+    text-align: right;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .diag-question-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 24px 20px;
+    margin: 0 20px 16px;
+    border: 1px solid rgba(226,222,195,0.5);
+    box-shadow: var(--shadow-sm);
+  }
+  .diag-q-difficulty {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+  .diag-q-difficulty svg { width: 12px; height: 12px; }
+  .diag-question-text {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.45;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+  .diag-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .diag-opt {
+    background: var(--parchemin);
+    border: 1.5px solid var(--sand);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .diag-opt .opt-letter {
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    background: var(--white);
+    border: 1px solid var(--sand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .diag-opt.selected {
+    border-color: var(--violet);
+    background: var(--violet-tint);
+  }
+  .diag-opt.selected .opt-letter {
+    background: var(--violet);
+    color: white;
+    border-color: var(--violet);
+  }
+  .diag-opt.correct {
+    border-color: var(--celadon-deep);
+    background: var(--celadon-soft);
+  }
+  .diag-opt.correct .opt-letter {
+    background: var(--celadon-deep);
+    color: white;
+    border-color: var(--celadon-deep);
+  }
+
+  .diag-info-pill {
+    margin: 0 20px;
+    background: var(--violet-soft);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .diag-info-pill svg {
+    width: 18px; height: 18px;
+    color: var(--violet);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .diag-warn {
+    margin: 16px 20px 0;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 11px;
+    color: var(--warn-text);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.4;
+  }
+  .diag-warn svg {
+    width: 14px; height: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ============================================
+     SCREEN 7: PLANNING
+     ============================================ */
+  .tabs-bar {
+    display: flex;
+    background: var(--white);
+    margin: 0 20px 20px;
+    padding: 4px;
+    border-radius: 14px;
+    border: 1px solid var(--sand);
+  }
+  .tab-item {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .tab-item.active {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .planning-banner {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  .planning-banner svg {
+    width: 20px; height: 20px;
+    color: var(--warn-text);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .planning-banner-text {
+    font-size: 12px;
+    color: var(--warn-text);
+    line-height: 1.5;
+  }
+  .planning-banner-text strong { font-weight: 700; display: block; margin-bottom: 2px; }
+
+  .planning-row {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 14px;
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid rgba(226,222,195,0.5);
+    margin-bottom: 10px;
+  }
+  .planning-date {
+    width: 50px;
+    text-align: center;
+    flex-shrink: 0;
+    padding: 6px 0;
+    border-radius: 10px;
+    background: var(--violet-soft);
+  }
+  .planning-day {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--violet);
+    line-height: 1;
+  }
+  .planning-month {
+    font-size: 9px;
+    color: var(--violet-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+    font-weight: 600;
+  }
+  .planning-info { flex: 1; min-width: 0; }
+  .planning-subject {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .planning-meta {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .planning-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .pt-review { background: var(--blue-soft); color: var(--blue-deep); }
+  .pt-new { background: var(--violet-soft); color: var(--violet); }
+  .pt-exam { background: var(--warn-bg); color: var(--warn-text); }
+
+  .planning-row.exam-row {
+    background: linear-gradient(135deg, #FFFAEF 0%, var(--warn-bg) 100%);
+    border-color: var(--warn-border);
+  }
+  .planning-row.exam-row .planning-date {
+    background: rgba(232,184,112,0.3);
+  }
+  .planning-row.exam-row .planning-day {
+    color: var(--warn-text);
+  }
+  .planning-row.exam-row .planning-month {
+    color: var(--warn-text);
+    opacity: 0.8;
+  }
+  .planning-row.exam-row .planning-subject {
+    color: var(--warn-text);
+  }
+
+  /* ============================================
+     SCREEN 8: CHALLENGE
+     ============================================ */
+  .challenge-code-card {
+    background: var(--gradient-violet);
+    border-radius: 20px;
+    padding: 24px 20px;
+    text-align: center;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-violet);
+    position: relative;
+    overflow: hidden;
+  }
+  .challenge-code-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(162,185,151,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .challenge-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .challenge-code {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--white);
+    letter-spacing: 0.2em;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .challenge-actions {
+    display: flex;
+    gap: 8px;
+    position: relative;
+  }
+  .challenge-act-btn {
+    flex: 1;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 10px;
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .challenge-act-btn svg { width: 14px; height: 14px; }
+
+  .players-list { display: flex; flex-direction: column; gap: 8px; }
+  .player-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid rgba(226,222,195,0.5);
+  }
+  .player-row.you {
+    background: linear-gradient(135deg, #FFFFFF 0%, var(--violet-tint) 100%);
+    border-color: var(--violet-mid);
+  }
+  .player-rank {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--sand-light);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .player-row.you .player-rank {
+    background: var(--violet);
+    color: white;
+  }
+  .player-row.second .player-rank {
+    background: var(--blue-soft);
+    color: var(--blue-deep);
+  }
+  .player-row.third .player-rank {
+    background: var(--celadon-soft);
+    color: var(--celadon-deep);
+  }
+  .player-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--gradient-blue-violet);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .player-name {
+    flex: 1;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .player-row.you .player-name { color: var(--violet); }
+  .player-score {
+    font-size: 13px;
+    color: var(--celadon-deep);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .challenge-warn {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 16px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--warn-text);
+    line-height: 1.45;
+  }
+  .challenge-warn svg {
+    width: 16px; height: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ============================================
+     SCREEN 9: IMPORT COURS
+     ============================================ */
+  .import-zone {
+    background: var(--white);
+    border: 2px dashed var(--sand-dark);
+    border-radius: 20px;
+    padding: 36px 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .import-zone::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(109,89,122,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .import-icon-wrap {
+    width: 64px; height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 18px;
+    background: var(--violet-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--violet);
+    position: relative;
+  }
+  .import-icon-wrap svg { width: 32px; height: 32px; }
+  .import-icon-wrap::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(109,89,122,0.15), transparent);
+    z-index: -1;
+  }
+  .import-zone h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .import-zone p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .import-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--violet);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .import-cta svg { width: 14px; height: 14px; }
+
+  .import-method-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .import-method {
+    flex: 1;
+    background: var(--white);
+    border: 1px solid var(--sand);
+    border-radius: 14px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .import-method svg { width: 22px; height: 22px; color: var(--violet); }
+  .import-method span { font-size: 12px; font-weight: 600; }
+
+  .ai-preview-card {
+    background: linear-gradient(135deg, var(--violet-tint) 0%, var(--violet-soft) 100%);
+    border-radius: 18px;
+    padding: 18px;
+    border: 1px solid var(--violet-mid);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .ai-preview-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 100px; height: 100px;
+    background: radial-gradient(circle, rgba(109,89,122,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .ai-preview-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .ai-spark-icon {
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    background: var(--gradient-violet);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+  }
+  .ai-spark-icon svg { width: 16px; height: 16px; }
+  .ai-preview-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--violet);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .ai-feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+  .ai-feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .ai-feature svg {
+    width: 18px; height: 18px;
+    color: var(--celadon-deep);
+    flex-shrink: 0;
+  }
+
+  .offline-banner {
+    background: var(--celadon-soft);
+    border: 1px solid var(--celadon);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .offline-banner svg {
+    width: 20px; height: 20px;
+    color: var(--celadon-deep);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .offline-banner-text {
+    font-size: 12px;
+    color: var(--celadon-deep);
+    line-height: 1.5;
+  }
+  .offline-banner-text strong { font-weight: 700; display: block; margin-bottom: 2px; }
+
+  /* ============================================
+     SCREEN 10 · LOGIN
+     ============================================ */
+  .login-hero {
+    padding: 40px 28px 0;
+    text-align: left;
+    position: relative;
+  }
+  .login-mark {
+    width: 64px; height: 64px;
+    border-radius: 20px;
+    background: var(--gradient-violet);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow-violet);
+    position: relative;
+    overflow: hidden;
+  }
+  .login-mark::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.25), transparent 60%);
+  }
+  .login-mark svg { width: 32px; height: 32px; color: white; z-index: 1; }
+
+  /* ============================================
+     SCREEN 11 · PROFIL SIDEBAR (Drawer)
+     ============================================ */
+  .sidebar-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(43,45,66,0.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .sidebar-drawer {
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 85%;
+    background: var(--parchemin);
+    box-shadow: -20px 0 50px rgba(43,45,66,0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .sidebar-header {
+    padding: 60px 24px 24px;
+    background: var(--gradient-violet);
+    position: relative;
+    overflow: hidden;
+  }
+  .sidebar-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(162,185,151,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .sidebar-close {
+    position: absolute;
+    top: 58px; right: 20px;
+    width: 36px; height: 36px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    z-index: 2;
+  }
+  .sidebar-close svg { width: 18px; height: 18px; }
+  .profile-block {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .profile-avatar-big {
+    width: 64px; height: 64px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--celadon) 0%, var(--celadon-deep) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 500;
+    flex-shrink: 0;
+    border: 3px solid rgba(255,255,255,0.3);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    position: relative;
+  }
+  .profile-avatar-edit {
+    position: absolute;
+    bottom: -4px; right: -4px;
+    width: 24px; height: 24px;
+    border-radius: 8px;
+    background: white;
+    color: var(--violet);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .profile-avatar-edit svg { width: 12px; height: 12px; }
+  .profile-name {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: white;
+    letter-spacing: -0.01em;
+    margin-bottom: 2px;
+  }
+  .profile-email {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+  }
+  .profile-meta-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .profile-pill {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 100px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .profile-pill svg { width: 11px; height: 11px; }
+
+  .sidebar-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 16px;
+  }
+  .sidebar-content::-webkit-scrollbar { display: none; }
+
+  .sidebar-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .sb-stat {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+    border: 1px solid rgba(226,222,195,0.5);
+  }
+  .sb-stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--violet);
+    line-height: 1;
+  }
+  .sb-stat-lab {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .sb-section-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin: 0 4px 10px;
+  }
+
+  .sb-menu {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid rgba(226,222,195,0.5);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .sb-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--sand-light);
+    cursor: pointer;
+  }
+  .sb-menu-item:last-child { border-bottom: none; }
+  .sb-menu-ic {
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    background: var(--violet-soft);
+    color: var(--violet);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .sb-menu-ic svg { width: 16px; height: 16px; }
+  .sb-menu-ic.celadon { background: var(--celadon-soft); color: var(--celadon-deep); }
+  .sb-menu-ic.blue { background: var(--blue-soft); color: var(--blue-deep); }
+  .sb-menu-ic.warn { background: var(--warn-bg); color: var(--warn-text); }
+  .sb-menu-ic.err { background: var(--err-bg); color: var(--err-text); }
+  .sb-menu-info { flex: 1; min-width: 0; }
+  .sb-menu-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .sb-menu-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .sb-menu-arrow {
+    color: var(--muted-light);
+    flex-shrink: 0;
+  }
+  .sb-menu-arrow svg { width: 16px; height: 16px; }
+
+  .sb-toggle {
+    width: 36px; height: 22px;
+    border-radius: 100px;
+    background: var(--violet);
+    position: relative;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .sb-toggle::after {
+    content: '';
+    position: absolute;
+    top: 2px; right: 2px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    transition: all 0.2s;
+  }
+  .sb-toggle.off {
+    background: var(--sand-dark);
+  }
+  .sb-toggle.off::after {
+    right: 16px;
+  }
+
+  /* ============================================
+     SCREEN 12 · SESSION RESULTS
+     ============================================ */
+  .results-bg {
+    background: var(--gradient-violet);
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+  }
+  .results-bg::-webkit-scrollbar { display: none; }
+  .results-bg::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(162,185,151,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .results-bg::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(247,245,240,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .results-content {
+    padding: 30px 24px 24px;
+    position: relative;
+    z-index: 2;
+  }
+  .results-top {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .results-celebrate {
+    width: 80px; height: 80px;
+    margin: 0 auto 20px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--celadon);
+    position: relative;
+  }
+  .results-celebrate svg { width: 44px; height: 44px; }
+  .results-celebrate::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 32px;
+    background: radial-gradient(circle, rgba(162,185,151,0.3) 0%, transparent 70%);
+    z-index: -1;
+  }
+  .results-title {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: white;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .results-title em { font-style: italic; color: var(--celadon); }
+  .results-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.5;
+  }
+
+  .results-score-card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 22px;
+    padding: 22px;
+    margin-bottom: 14px;
+  }
+  .results-score-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .results-score-num {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 500;
+    color: white;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .results-score-num small {
+    font-size: 22px;
+    color: rgba(255,255,255,0.5);
+  }
+  .results-score-tag {
+    background: var(--celadon);
+    color: var(--violet-deep);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 100px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .results-score-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 12px;
+  }
+  .results-score-bar {
+    height: 6px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .results-score-bar-fill {
+    height: 100%;
+    width: 75%;
+    background: linear-gradient(90deg, var(--celadon) 0%, var(--celadon-deep) 100%);
+    border-radius: 100px;
+    box-shadow: 0 0 12px rgba(162,185,151,0.6);
+  }
+
+  .results-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .results-stat {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .results-stat-ic {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--celadon);
+    margin-bottom: 10px;
+  }
+  .results-stat-ic svg { width: 14px; height: 14px; }
+  .results-stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: white;
+    line-height: 1;
+  }
+  .results-stat-lab {
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 4px;
+  }
+
+  .results-next {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .results-next-ic {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: rgba(162,185,151,0.25);
+    color: var(--celadon);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .results-next-ic svg { width: 18px; height: 18px; }
+  .results-next-text {
+    flex: 1;
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.4;
+  }
+  .results-next-text strong { color: white; font-weight: 600; }
+
+  .results-actions {
+    display: flex;
+    gap: 10px;
+  }
+  .results-btn-primary {
+    flex: 1;
+    background: white;
+    color: var(--violet-deep);
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .results-btn-primary svg { width: 16px; height: 16px; }
+  .results-btn-ghost {
+    width: 50px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .results-btn-ghost svg { width: 18px; height: 18px; }
+
+  /* ============================================
+     SCREEN 13 · NOTIFICATIONS
+     ============================================ */
+  .notif-filter-bar {
+    display: flex;
+    gap: 8px;
+    padding: 4px 20px 16px;
+    overflow-x: auto;
+  }
+  .notif-filter-bar::-webkit-scrollbar { display: none; }
+  .notif-filter {
+    padding: 7px 14px;
+    border-radius: 100px;
+    background: var(--white);
+    border: 1px solid var(--sand);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .notif-filter.active {
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+  }
+  .notif-filter .count {
+    margin-left: 6px;
+    background: var(--violet-soft);
+    color: var(--violet);
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 100px;
+  }
+  .notif-filter.active .count { background: rgba(255,255,255,0.15); color: white; }
+
+  .notif-group-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    margin: 14px 4px 10px;
+  }
+
+  .notif-item {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(226,222,195,0.5);
+    position: relative;
+  }
+  .notif-item.unread {
+    background: linear-gradient(135deg, var(--violet-tint) 0%, white 60%);
+    border-color: var(--violet-mid);
+  }
+  .notif-item.unread::before {
+    content: '';
+    position: absolute;
+    top: 16px; left: 6px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--celadon-deep);
+    box-shadow: 0 0 0 3px rgba(122,158,106,0.2);
+  }
+  .notif-item.unread { padding-left: 22px; }
+  .notif-ic {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .notif-ic svg { width: 18px; height: 18px; }
+  .notif-ic.review { background: var(--violet-soft); color: var(--violet); }
+  .notif-ic.challenge { background: var(--celadon-soft); color: var(--celadon-deep); }
+  .notif-ic.warn { background: var(--warn-bg); color: var(--warn-text); }
+  .notif-ic.win { background: linear-gradient(135deg, var(--celadon) 0%, var(--celadon-deep) 100%); color: white; }
+  .notif-body { flex: 1; min-width: 0; }
+  .notif-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 2px;
+    line-height: 1.3;
+  }
+  .notif-title strong { color: var(--violet); font-weight: 700; }
+  .notif-desc {
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+  .notif-time {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 6px;
+    font-weight: 500;
+  }
+  .notif-cta {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+  }
+  .notif-cta-btn {
+    background: var(--violet);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .notif-cta-btn.ghost {
+    background: var(--sand-light);
+    color: var(--ink);
+  }
+
+  /* ============================================
+     SCREEN 14 · DÉTAIL MATIÈRE
+     ============================================ */
+  .subject-hero {
+    background: linear-gradient(135deg, var(--celadon-deep) 0%, #5A7F4A 100%);
+    padding: 24px 24px 28px;
+    border-radius: 0 0 24px 24px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .subject-hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .subject-hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .subject-back {
+    width: 36px; height: 36px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+  }
+  .subject-back svg { width: 16px; height: 16px; }
+  .subject-actions { display: flex; gap: 8px; }
+
+  .subject-title-block { position: relative; margin-bottom: 18px; }
+  .subject-mini-ic {
+    width: 44px; height: 44px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.25);
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    margin-bottom: 14px;
+  }
+  .subject-mini-ic svg { width: 22px; height: 22px; }
+  .subject-h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .subject-h-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+  }
+  .subject-mastery-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    position: relative;
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+  }
+  .subject-mastery-pct {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: white;
+  }
+  .subject-mastery-bar {
+    height: 8px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 100px;
+    overflow: hidden;
+    position: relative;
+  }
+  .subject-mastery-fill {
+    height: 100%;
+    width: 78%;
+    background: linear-gradient(90deg, white 0%, rgba(255,255,255,0.7) 100%);
+    border-radius: 100px;
+    box-shadow: 0 0 10px rgba(255,255,255,0.4);
+  }
+
+  .leitner-boxes {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .leitner-box {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 14px 6px 12px;
+    text-align: center;
+    border: 1px solid rgba(226,222,195,0.5);
+    position: relative;
+  }
+  .leitner-box .box-bar {
+    width: 100%;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .leitner-box .box-num {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .leitner-box .box-lab {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+
+  .subject-chapter-list { display: flex; flex-direction: column; gap: 8px; }
+  .chapter-row {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(226,222,195,0.5);
+  }
+  .chapter-bullet {
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    background: var(--celadon-soft);
+    color: var(--celadon-deep);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .chapter-info { flex: 1; min-width: 0; }
+  .chapter-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .chapter-meta {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .chapter-mastery {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--celadon-deep);
+  }
+
+  /* ============================================
+     SCREEN 15 · CHALLENGE LIVE
+     ============================================ */
+  .live-bg {
+    background: linear-gradient(160deg, var(--violet-deep) 0%, var(--violet) 50%, var(--blue-deep) 100%);
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    color: white;
+  }
+  .live-bg::before {
+    content: '';
+    position: absolute;
+    top: 20%; left: -100px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(162,185,151,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .live-bg::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; right: -100px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(247,245,240,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .live-content {
+    padding: 16px 24px 24px;
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .live-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .live-room {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .live-room strong { color: white; font-family: 'Fraunces', serif; font-weight: 500; letter-spacing: 0.15em; }
+  .live-leave {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 100px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .live-leave svg { width: 12px; height: 12px; }
+
+  .live-question-num {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .live-question-num .qnum {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    color: var(--celadon);
+    font-weight: 500;
+    letter-spacing: 0.15em;
+  }
+  .live-timer-circle {
+    width: 110px; height: 110px;
+    margin: 6px auto 18px;
+    position: relative;
+  }
+  .live-timer-circle svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+  .live-timer-circle .timer-track { fill: none; stroke: rgba(255,255,255,0.15); stroke-width: 6; }
+  .live-timer-circle .timer-progress { fill: none; stroke: var(--celadon); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 314; stroke-dashoffset: 94; }
+  .live-timer-num {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: white;
+    letter-spacing: -0.02em;
+  }
+  .live-timer-num small { font-size: 14px; color: rgba(255,255,255,0.5); }
+
+  .live-question-card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .live-q-text {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
+
+  .live-opts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .live-opt {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    padding: 16px 12px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    text-align: left;
+    min-height: 80px;
+  }
+  .live-opt-letter {
+    width: 22px; height: 22px;
+    border-radius: 7px;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .live-opt.selected {
+    background: var(--celadon);
+    border-color: var(--celadon);
+    color: var(--violet-deep);
+  }
+  .live-opt.selected .live-opt-letter {
+    background: var(--violet-deep);
+    color: white;
+  }
+
+  .live-mini-leaderboard {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .live-leaderboard-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.6);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .live-player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 4px;
+  }
+  .live-player-rank {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--celadon);
+    width: 18px;
+  }
+  .live-player-name {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+  }
+  .live-player.you .live-player-name { color: var(--celadon); }
+  .live-player-pts {
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ============================================
+     RESPONSIVE
+     ============================================ */
+  @media (max-width: 1500px) {
+    .screens-grid { grid-template-columns: repeat(2, var(--device-w)); }
+  }
+  @media (max-width: 1000px) {
+    .screens-grid { grid-template-columns: var(--device-w); }
+    .page-header { padding: 40px 20px 30px; }
+    .page-header h1 { font-size: 44px; }
+    .section-label { padding: 0 20px; }
+    .system-grid { padding: 0 20px 30px; }
+    .palette, .typo { grid-column: span 12; }
+    .screens-area { padding: 20px 20px 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     PAGE HEADER
+     ============================================ -->
+<div class="page-header">
+  <div class="brand">Synapz · Design System</div>
+  <h1>L'organisateur de révisions <em>par IA</em>.</h1>
+  <p>Prototype mobile-first conçu pour iPhone 14 Pro Max (430 × 932). Palette "Cognition Douce", typographie éditoriale et hiérarchie premium.</p>
+</div>
+
+<!-- ============================================
+     DESIGN SYSTEM
+     ============================================ -->
+<div class="section-label">
+  <span class="num">01</span>
+  <h2>Système visuel</h2>
+  <span class="line"></span>
+</div>
+
+<div class="system-grid">
+  <div class="ds-card palette">
+    <h3>Palette · Cognition Douce</h3>
+    <div class="swatch-row">
+      <div class="swatch">
+        <div class="swatch-color" style="background: var(--violet);"></div>
+        <div class="swatch-name">Améthyste</div>
+        <div class="swatch-hex">#6D597A</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: var(--blue);"></div>
+        <div class="swatch-name">Bleu Argile</div>
+        <div class="swatch-hex">#6E8894</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: var(--celadon);"></div>
+        <div class="swatch-name">Céladon</div>
+        <div class="swatch-hex">#A2B997</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: var(--parchemin); border: 1px solid var(--sand);"></div>
+        <div class="swatch-name">Parchemin</div>
+        <div class="swatch-hex">#F7F5F0</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: var(--ink);"></div>
+        <div class="swatch-name">Bleu Encre</div>
+        <div class="swatch-hex">#2B2D42</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: var(--sand);"></div>
+        <div class="swatch-name">Gris Sable</div>
+        <div class="swatch-hex">#E2DEC3</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-card typo">
+    <h3>Typographie</h3>
+    <div class="typo-row">
+      <div class="typo-label">Display · Fraunces</div>
+      <div class="typo-sample-display">Réviser autrement</div>
+    </div>
+    <div class="typo-row">
+      <div class="typo-label">Body · Inter</div>
+      <div class="typo-sample-body">L'IA t'accompagne avec douceur.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     SCREENS
+     ============================================ -->
+<div class="section-label">
+  <span class="num">02</span>
+  <h2>15 écrans · iPhone 14 Pro Max</h2>
+  <span class="line"></span>
+</div>
+
+<div class="screens-area">
+  <div class="screens-grid">
+
+    <!-- ====================================
+         SCREEN 1 · SPLASH / LOADING
+         ==================================== -->
+    <div class="phone">
+      <div class="phone-label">01<strong>Splash / Chargement</strong></div>
+      <div class="phone-body">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="splash-screen">
+            <div class="splash-logo">
+              <div class="splash-mark">
+                <!-- Custom Synapz mark: a stylized neural/leaf shape -->
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 6C14 6 10 14 10 22C10 30 14 38 24 42C34 38 38 30 38 22C38 14 34 6 24 6Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M24 12V42M16 18C20 20 22 22 24 24C26 22 28 20 32 18M16 28C20 28 22 28 24 28C26 28 28 28 32 28" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+                </svg>
+              </div>
+              <div class="splash-title">Synapz<em>.</em></div>
+              <div class="splash-sub">RÉVISER. RETENIR. RÉUSSIR.</div>
+            </div>
+            <div class="splash-loader">
+              <div class="splash-loader-fill"></div>
+            </div>
+            <div class="splash-version">v 1.0 · CONNEXION SÉCURISÉE</div>
+          </div>
+          <div class="home-indicator" style="background: rgba(255,255,255,0.4);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================
+         SCREEN 2 · SIGN UP
+         ==================================== -->
+    <div class="phone">
+      <div class="phone-label">02<strong>Inscription</strong></div>
+      <div class="phone-body">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-icons">
+              <svg viewBox="0 0 18 12" fill="currentColor"><path d="M1 8a7 7 0 0114 0v3H1V8z" opacity=".3"/><path d="M1 8a7 7 0 0114 0H1z"/></svg>
+              <svg viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="3" width="2" height="6" rx="1"/><rect x="4" y="2" width="2" height="8" rx="1"/><rect x="8" y="1" width="2" height="10" rx="1"/><rect x="12" y="0" width="2" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="20" height="10" rx="2"/><rect x="3" y="3" width="14" height="6" rx="1" fill="currentColor"/><rect x="22" y="4" width="1.5" height="4" rx=".5" fill="currentColor"/></svg>
+            </div>
+          </div>
+          <div class="app-content">
+            <div class="auth-screen">
+              <button class="auth-back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+
+              <h1 class="auth-title">Crée ton <em>compte</em></h1>
+              <p class="auth-sub">Rejoins des milliers d'étudiants qui révisent avec Synapz.</p>
+
+              <div class="form-field">
+                <label class="form-label">Nom complet</label>
+                <div class="form-input-wrap">
+                  <span class="form-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  </span>
+                  <input type="text" class="form-input" placeholder="Marcel Eyenga" value="Marcel Eyenga">
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label">Email universitaire</label>
+                <div class="form-input-wrap">
+                  <span class="form-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  </span>
+                  <input type="email" class="form-input" placeholder="marcel@univ.cm">
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label">Mot de passe</label>
+                <div class="form-input-wrap">
+                  <span class="form-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  </span>
+                  <input type="password" class="form-input" placeholder="••••••••••" value="••••••••">
+                  <button class="form-eye">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="check-row">
+                <div class="check-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="check-text">J'accepte les <a>Conditions d'utilisation</a> et la <a>Politique de confidentialité</a>.</div>
+              </div>
+
+              <div style="margin-top: 24px;">
+                <button class="btn-primary">
+                  Créer mon compte
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+              </div>
+
+              <div class="auth-divider">ou continuer avec</div>
+
+              <button class="btn-secondary">
+                <svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                S'inscrire avec Google
+              </button>
+
+              <div class="auth-footer">
+                Déjà inscrit ? <a>Se connecter</a>
+              </div>
+            </div>
+          </div>
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================
+         SCREEN 3 · ONBOARDING
+         ==================================== -->
+    <div class="phone">
+      <div class="phone-label">03<strong>Onboarding · Filière & niveau</strong></div>
+      <div class="phone-body">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-icons">
+              <svg viewBox="0 0 18 12" fill="currentColor"><path d="M1 8a7 7 0 0114 0v3H1V8z" opacity=".3"/><path d="M1 8a7 7 0 0114 0H1z"/></svg>
+              <svg viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="3" width="2" height="6" rx="1"/><rect x="4" y="2" width="2" height="8" rx="1"/><rect x="8" y="1" width="2" height="10" rx="1"/><rect x="12" y="0" width="2" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="20" height="10" rx="2"/><rect x="3" y="3" width="14" height="6" rx="1" fill="currentColor"/><rect x="22" y="4" width="1.5" height="4" rx=".5" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="onboard-progress">
+            <div class="progress-step done"></div>
+            <div class="progress-step active"></div>
+            <div class="progress-step"></div>
+            <div class="progress-step"></div>
+          </div>
+
+          <div class="app-content">
+            <div class="onboard-content">
+              <div style="font-size: 12px; color: var(--violet); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px;">Étape 2 sur 4</div>
+              <h1 class="onboard-title">Quelle est ta <em>filière</em> ?</h1>
+              <p class="onboard-sub">On personnalise tes flashcards et ton planning de révision en fonction.</p>
+
+              <div class="filiere-grid">
+                <div class="filiere-tile selected">
+                  <div class="filiere-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31M14 9.3V1.99M8.5 2h7M14 9.3a6.5 6.5 0 11-4 0M5.52 16h12.96"/></svg>
+                  </div>
+                  <div class="filiere-name">Sciences</div>
+                </div>
+                <div class="filiere-tile">
+                  <div class="filiere-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="12" y1="10" x2="14" y2="10"/><line x1="16" y1="10" x2="16" y2="14"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="12" y1="14" x2="14" y2="14"/><line x1="8" y1="18" x2="10" y2="18"/><line x1="12" y1="18" x2="14" y2="18"/></svg>
+                  </div>
+                  <div class="filiere-name">Maths / Info</div>
+                </div>
+                <div class="filiere-tile">
+                  <div class="filiere-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  </div>
+                  <div class="filiere-name">Lettres / SHS</div>
+                </div>
+                <div class="filiere-tile">
+                  <div class="filiere-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a2 2 0 00-2 2v5a2 2 0 01-2 2H4a2 2 0 00-2 2v3a2 2 0 002 2h3a2 2 0 012 2v3a2 2 0 002 2h3a2 2 0 002-2v-3a2 2 0 012-2h3a2 2 0 002-2v-3a2 2 0 00-2-2h-3a2 2 0 01-2-2V4a2 2 0 00-2-2h-2z"/></svg>
+                  </div>
+                  <div class="filiere-name">Médecine</div>
+                </div>
+                <div class="filiere-tile">
+                  <div class="filiere-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-3M12 16v-7M17 16v-5"/></svg>
+                  </div>
+                  <div class="filiere-name">Économie / Droit</div>
+                </div>
+                <div class="filiere-tile">
+                  <div class="filiere-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+                  </div>
+                  <div class="filiere-name">Ingénierie</div>
+                </div>
+              </div>
+
+              <div class="form-label">Ton niveau actuel</div>
+              <div class="level-segment">
+                <div class="level-opt">L1 / L2</div>
+                <div class="level-opt on">L3 / M1</div>
+                <div class="level-opt">M2</div>
+              </div>
+
+              <div class="skill-meter">
+                <div class="skill-meter-label">Niveau de maîtrise estimé</div>
+                <div class="skill-dots">
+                  <div class="skill-dot on"></div>
+                  <div class="skill-dot on"></div>
+                  <div class="skill-dot on"></div>
+                  <div class="skill-dot"></div>
+                  <div class="skill-dot"></div>
+                  <span class="skill-tag">Intermédiaire</span>
+                </div>
+                <div style="font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.4;">L'évaluation diagnostique affinera ton vrai niveau.</div>
+              </div>
+
+              <button class="btn-primary">
+                Continuer
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================
+         SCREEN 4 · HOME / DASHBOARD
+         ==================================== -->
+    <div class="phone">
+      <div class="phone-label">04<strong>Accueil · Tableau de bord</strong></div>
+      <div class="phone-body">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-icons">
+              <svg viewBox="0 0 18 12" fill="currentColor"><path d="M1 8a7 7 0 0114 0v3H1V8z" opacity=".3"/><path d="M1 8a7 7 0 0114 0H1z"/></svg>
+              <svg viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="3" width="2" height="6" rx="1"/><rect x="4" y="2" width="2" height="8" rx="1"/><rect x="8" y="1" width="2" height="10" rx="1"/><rect x="12" y="0" width="2" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="20" height="10" rx="2"/><rect x="3" y="3" width="14" height="6" rx="1" fill="currentColor"/><rect x="22" y="4" width="1.5" height="4" rx=".5" fill="currentColor"/></svg>
+            </div>
+          </div>
+          <div class="app-content">
+            <div class="app-header">
+              <div class="app-logo">Synapz<span class="dot"></span></div>
+              <div class="app-header-icons">
+                <button class="icon-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  <span class="badge"></span>
+                </button>
+                <button class="icon-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="scroll-area">
+              <div class="greeting-block">
+                <div class="hi">Bonjour, <em>Marcel</em></div>
+                <div class="sub">Mercredi 27 mai · 12 cartes t'attendent</div>
+              </div>
+
+              <div class="ai-bubble">
+                <div class="ai-avatar">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </div>
+                <div class="text">
+                  <span class="ai-tag">Synapz · Assistant</span>
+                  Salut Marcel ! Tu as <strong>12 cartes</strong> à réviser aujourd'hui. On commence par la <strong>Biochimie</strong> ?
+                </div>
+              </div>
+
+              <div class="stats-trio">
+                <div class="stat-card violet">
+                  <div class="stat-num">14</div>
+                  <div class="stat-label">jours de suite</div>
+                </div>
+                <div class="stat-card blue">
+                  <div class="stat-num">68<span style="font-size: 18px;">%</span></div>
+                  <div class="stat-label">réussite</div>
+                </div>
+                <div class="stat-card celadon">
+                  <div class="stat-num">247</div>
+                  <div class="stat-label">maîtrisées</div>
+                </div>
+              </div>
+
+              <div class="card-block">
+                <div class="card-block-title">
+                  <h4>Heatmap de mémorisation</h4>
+                  <span class="meta">26 sem.</span>
+                </div>
+                <div class="heatmap" id="heatmap"></div>
+                <div class="hm-legend">
+                  <span class="lab">Moins</span>
+                  <div class="hm-swatch hm-0"></div>
+                  <div class="hm-swatch hm-1"></div>
+                  <div class="hm-swatch hm-2"></div>
+                  <div class="hm-swatch hm-3"></div>
+                  <div class="hm-swatch hm-4"></div>
+                  <span class="lab">Plus</span>
+                </div>
+              </div>
+
+              <div class="card-block">
+                <div class="card-block-title">
+                  <h4>Matières · Leitner</h4>
+                  <span class="meta">Voir tout</span>
+                </div>
+                <div class="subject-list">
+                  <div class="subject-row">
+                    <div class="subject-icon" style="background: var(--celadon-deep);">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31M14 9.3V1.99M8.5 2h7M14 9.3a6.5 6.5 0 11-4 0M5.52 16h12.96"/></svg>
+                    </div>
+                    <div class="subject-info">
+                      <div class="subject-name">Biochimie</div>
+                      <div class="subject-meta">42 cartes · Boîte 3</div>
+                    </div>
+                    <div class="progress-pill"><div class="progress-pill-fill" style="width: 78%; background: var(--celadon-deep);"></div></div>
+                  </div>
+                  <div class="subject-row">
+                    <div class="subject-icon" style="background: var(--blue);">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    </div>
+                    <div class="subject-info">
+                      <div class="subject-name">Physiologie</div>
+                      <div class="subject-meta">28 cartes · Boîte 2</div>
+                    </div>
+                    <div class="progress-pill"><div class="progress-pill-fill" style="width: 54%; background: var(--blue);"></div></div>
+                  </div>
+                  <div class="subject-row">
+                    <div class="subject-icon" style="background: var(--violet);">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6m11-7h-6m-6 0H1"/></svg>
+                    </div>
+                    <div class="subject-info">
+                      <div class="subject-name">Anatomie</div>
+                      <div class="subject-meta">35 cartes · Boîte 1</div>
+                    </div>
+                    <div class="progress-pill"><div class="progress-pill-fill" style="width: 32%; background: var(--violet);"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <button class="btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Démarrer la session du jour
+              </button>
+            </div>
+
+            <div class="bottom-nav">
+              <button class="nav-item active">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </div>
+                Accueil
+              </button>
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="14" rx="2"/><path d="M8 2h14v14"/></svg>
+                </div>
+                Réviser
+              </button>
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                Planning
+              </button>
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 010-5H6m12 0h1.5a2.5 2.5 0 010 5H18M6 4h12v7a6 6 0 01-12 0V4z"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+                </div>
+                Challenge
+              </button>
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                Cours
+              </button>
+            </div>
+          </div>
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================
+         SCREEN 5 · FLASHCARD
+         ==================================== -->
+    <div class="phone">
+      <div class="phone-label">05<strong>Révision · Flashcard</strong></div>
+      <div class="phone-body">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-icons">
+              <svg viewBox="0 0 18 12" fill="currentColor"><path d="M1 8a7 7 0 0114 0v3H1V8z" opacity=".3"/><path d="M1 8a7 7 0 0114 0H1z"/></svg>
+              <svg viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="3" width="2" height="6" rx="1"/><rect x="4" y="2" width="2" height="8" rx="1"/><rect x="8" y="1" width="2" height="10" rx="1"/><rect x="12" y="0" width="2" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="20" height="10" rx="2"/><rect x="3" y="3" width="14" height="6" rx="1" fill="currentColor"/><rect x="22" y="4" width="1.5" height="4" rx=".5" fill="currentColor"/></svg>
+            </div>
+          </div>
+          <div class="app-content">
+            <div class="fc-header">
+              <button class="icon-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+              <div class="fc-progress-text"><strong>4</strong> / 12 cartes</div>
+              <div class="fc-streak">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"/></svg>
+                14j
+              </div>
+            </div>
+
+            <div class="fc-container">
+              <div class="fc-meta-row">
+                <div class="fc-subject-tag">
+                  <span class="dot"></span>
+                  Biochimie · Glycolyse
+                </div>
+                <div class="fc-box-tag">Boîte 3</div>
+              </div>
+
+              <div class="flashcard">
+                <div class="fc-side">Question</div>
+                <div class="fc-question">Quel est le rôle de l'ATP synthase dans la chaîne respiratoire mitochondriale ?</div>
+                <div class="fc-hint">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                  Glisse ou tape pour révéler
+                </div>
+              </div>
+
+              <div style="margin-bottom: 14px; text-align: center; font-size: 11px; color: var(--muted); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase;">Évalue ta compréhension</div>
+
+              <div class="fc-difficulty-grid">
+                <button class="fc-btn fc-again">
+                  <span>À revoir</span>
+                  <span class="lab">Demain</span>
+                </button>
+                <button class="fc-btn fc-hard">
+                  <span>Difficile</span>
+                  <span class="lab">Dans 2 jours</span>
+                </button>
+                <button class="fc-btn fc-good">
+                  <span>Correct</span>
+                  <span class="lab">Dans 5 jours</span>
+                </button>
+                <button class="fc-btn fc-easy">
+                  <span>Facile</span>
+                  <span class="lab">Dans 14 jours</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================
+         SCREEN 6 · DIAGNOSTIC
+         ==================================== -->
+    <div class="phone">
+      <div class="phone-label">06<strong>Évaluation diagnostique</strong></div>
+      <div class="phone-body">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-icons">
+              <svg viewBox="0 0 18 12" fill="currentColor"><path d="M1 8a7 7 0 0114 0v3H1V8z" opacity=".3"/><path d="M1 8a7 7 0 0114 0H1z"/></svg>
+              <svg viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="3" width="2" height="6" rx="1"/><rect x="4" y="2" width="2" height="8" rx="1"/><rect x="8" y="1" width="2" height="10" rx="1"/><rect x="12" y="0" width="2" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="20" height="10" rx="2"/><rect x="3" y="3" width="14" height="6" rx="1" fill="currentColor"/><rect x="22" y="4" width="1.5" height="4" rx=".5" fill="currentColor"/></svg>
+            </div>
+          </div>
+          <div class="app-content">
+            <div class="diag-header">
+              <div class="diag-stage">
+                <div class="diag-stage-num">Q 7 / 12</div>
+                <div class="diag-stage-text">Diagnostic · <strong>Biochimie</strong></div>
+              </div>
+              <div class="timer-bar">
+                <div class="timer-fill"></div>
+              </div>
+              <div class="timer-time">0:47</div>
+            </div>
+
+            <div class="diag-question-card">
+              <div class="diag-q-difficulty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Difficulté · Avancé
+              </div>
+              <div class="diag-question-text">Dans quelle condition métabolique la fermentation lactique est-elle privilégiée par les cellules musculaires ?</div>
+              <div class="diag-options">
+                <div class="diag-opt">
+                  <div class="opt-letter">A</div>
+                  <span>En présence d'oxygène abondant</span>
+                </div>
+                <div class="diag-opt correct">
+                  <div class="opt-letter">B</div>
+                  <span>En conditions anaérobies / manque d'O₂</span>
+                </div>
+                <div class="diag-opt">
+                  <div class="opt-letter">C</div>
+                  <span>Lors d'une hyperglycémie marquée</span>
+                </div>
+                <div class="diag-opt">
+                  <div class="opt-letter">D</div>
+                  <span>Avec un faible taux de NADH</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="diag-info-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span><strong style="color: var(--violet);">Paramètres analysés :</strong> Temps de réponse · Niveau de difficulté · Score cumulé. L'IA calibre ton vrai niveau.</span>
+            </div>
+
+            <div class="diag-warn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span><strong>Reste sur l'application</strong> — sortir interrompt définitivement l'évaluation.</span>
+            </div>
+          </div>
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================
+         SCREEN 7 · PLANNING
+         ==================================== -->
+    <div class="phone">
+      <div class="phone-label">07<strong>Planning de révision</strong></div>
+      <div class="phone-body">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-icons">
+              <svg viewBox="0 0 18 12" fill="currentColor"><path d="M1 8a7 7 0 0114 0v3H1V8z" opacity=".3"/><path d="M1 8a7 7 0 0114 0H1z"/></svg>
+              <svg viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="3" width="2" height="6" rx="1"/><rect x="4" y="2" width="2" height="8" rx="1"/><rect x="8" y="1" width="2" height="10" rx="1"/><rect x="12" y="0" width="2" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="20" height="10" rx="2"/><rect x="3" y="3" width="14" height="6" rx="1" fill="currentColor"/><rect x="22" y="4" width="1.5" height="4" rx=".5" fill="currentColor"/></svg>
+            </div>
+          </div>
+          <div class="app-content">
+            <div class="app-header">
+              <div>
+                <div style="font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; color: var(--ink); letter-spacing: -0.02em;">Planning</div>
+                <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">Recalculé par l'IA</div>
+              </div>
+              <button class="icon-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+
+            <div class="tabs-bar">
+              <div class="tab-item active">Semaine</div>
+              <div class="tab-item">Mois</div>
+              <div class="tab-item">Examens</div>
+            </div>
+
+            <div class="scroll-area" style="padding-top: 0;">
+              <div class="planning-banner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div class="planning-banner-text">
+                  <strong>2 jours manqués détectés</strong>
+                  Synapz a recalculé ton planning — 8 cartes ont été reportées sur les 3 prochains jours.
+                </div>
+              </div>
+
+              <div class="planning-row">
+                <div class="planning-date">
+                  <div class="planning-day">27</div>
+                  <div class="planning-month">Mai</div>
+                </div>
+                <div class="planning-info">
+                  <div class="planning-subject">Biochimie · Glycolyse</div>
+                  <div class="planning-meta">12 cartes · ~20 min</div>
+                </div>
+                <div class="planning-tag pt-review">Révision</div>
+              </div>
+
+              <div class="planning-row">
+                <div class="planning-date">
+                  <div class="planning-day">28</div>
+                  <div class="planning-month">Mai</div>
+                </div>
+                <div class="planning-info">
+                  <div class="planning-subject">Physio. · Cardio</div>
+                  <div class="planning-meta">8 + 3 reportées · ~18 min</div>
+                </div>
+                <div class="planning-tag pt-new">Nouveau</div>
+              </div>
+
+              <div class="planning-row">
+                <div class="planning-date">
+                  <div class="planning-day">30</div>
+                  <div class="planning-month">Mai</div>
+                </div>
+                <div class="planning-info">
+                  <div class="planning-subject">Anatomie · Thorax</div>
+                  <div class="planning-meta">15 cartes · ~25 min</div>
+                </div>
+                <div class="planning-tag pt-review">Révision</div>
+              </div>
+
+              <div class="planning-row exam-row">
+                <div class="planning-date">
+                  <div class="planning-day">02</div>
+                  <div class="planning-month">Jun</div>
+                </div>
+                <div class="planning-info">
+                  <div class="planning-subject">Examen · Biochimie</div>
+                  <div class="planning-meta">Révision express toutes matières</div>
+                </div>
+                <div class="planning-tag pt-exam">Examen</div>
+              </div>
+
+              <div class="ai-bubble" style="margin-top: 14px;">
+                <div class="ai-avatar" style="width: 40px; height: 40px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 22px; height: 22px;"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 1 0-9.948 10.949c.55.055.998-.398.998-.95v-3a2 2 0 0 1 2-2h6z"/><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/></svg>
+                </div>
+                <div class="text">
+                  <span class="ai-tag">Synapz · Coach</span>
+                  Tu es dans les temps pour l'examen du 2 juin si tu maintiens <strong>20 min/jour</strong>.
+                </div>
+              </div>
+            </div>
+
+            <div class="bottom-nav">
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </div>
+                Accueil
+              </button>
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="14" rx="2"/><path d="M8 2h14v14"/></svg>
+                </div>
+                Réviser
+              </button>
+              <button class="nav-item active">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                Planning
+              </button>
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 010-5H6m12 0h1.5a2.5 2.5 0 010 5H18M6 4h12v7a6 6 0 01-12 0V4z"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+                </div>
+                Challenge
+              </button>
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                Cours
+              </button>
+            </div>
+          </div>
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================
+         SCREEN 8 · CHALLENGE
+         ==================================== -->
+    <div class="phone">
+      <div class="phone-label">08<strong>Mode Challenge</strong></div>
+      <div class="phone-body">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-icons">
+              <svg viewBox="0 0 18 12" fill="currentColor"><path d="M1 8a7 7 0 0114 0v3H1V8z" opacity=".3"/><path d="M1 8a7 7 0 0114 0H1z"/></svg>
+              <svg viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="3" width="2" height="6" rx="1"/><rect x="4" y="2" width="2" height="8" rx="1"/><rect x="8" y="1" width="2" height="10" rx="1"/><rect x="12" y="0" width="2" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="20" height="10" rx="2"/><rect x="3" y="3" width="14" height="6" rx="1" fill="currentColor"/><rect x="22" y="4" width="1.5" height="4" rx=".5" fill="currentColor"/></svg>
+            </div>
+          </div>
+          <div class="app-content">
+            <div class="app-header">
+              <div>
+                <div style="font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; color: var(--ink); letter-spacing: -0.02em;">Challenge</div>
+                <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">Affronte tes camarades</div>
+              </div>
+              <button class="icon-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+              </button>
+            </div>
+
+            <div class="tabs-bar">
+              <div class="tab-item active">Créer</div>
+              <div class="tab-item">Rejoindre</div>
+              <div class="tab-item">Classement</div>
+            </div>
+
+            <div class="scroll-area" style="padding-top: 0;">
+              <div class="challenge-code-card">
+                <div class="challenge-label">Code de ta salle</div>
+                <div class="challenge-code">SYN-4F7K</div>
+                <div class="challenge-actions">
+                  <button class="challenge-act-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Copier
+                  </button>
+                  <button class="challenge-act-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    QR Code
+                  </button>
+                  <button class="challenge-act-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                    Partager
+                  </button>
+                </div>
+              </div>
+
+              <div class="card-block">
+                <div class="card-block-title">
+                  <h4>Joueurs connectés</h4>
+                  <span class="meta">3 / 8</span>
+                </div>
+                <div class="players-list">
+                  <div class="player-row you">
+                    <div class="player-rank">1</div>
+                    <div class="player-avatar">M</div>
+                    <div class="player-name">Toi · Marcel</div>
+                    <div class="player-score">240 pts</div>
+                  </div>
+                  <div class="player-row second">
+                    <div class="player-rank">2</div>
+                    <div class="player-avatar" style="background: linear-gradient(135deg, var(--celadon) 0%, var(--celadon-deep) 100%);">L</div>
+                    <div class="player-name">Laure E.</div>
+                    <div class="player-score">210 pts</div>
+                  </div>
+                  <div class="player-row third">
+                    <div class="player-rank">3</div>
+                    <div class="player-avatar" style="background: linear-gradient(135deg, var(--blue) 0%, var(--blue-deep) 100%);">K</div>
+                    <div class="player-name">Kwame A.</div>
+                    <div class="player-score">185 pts</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="challenge-warn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span>Si un joueur sort de l'application en cours de challenge, son round est <strong>annulé</strong>.</span>
+              </div>
+
+              <button class="btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Lancer le challenge · 5 questions
+              </button>
+            </div>
+
+            <div class="bottom-nav">
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </div>
+                Accueil
+              </button>
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="14" rx="2"/><path d="M8 2h14v14"/></svg>
+                </div>
+                Réviser
+              </button>
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                Planning
+              </button>
+              <button class="nav-item active">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 010-5H6m12 0h1.5a2.5 2.5 0 010 5H18M6 4h12v7a6 6 0 01-12 0V4z"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+                </div>
+                Challenge
+              </button>
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                Cours
+              </button>
+            </div>
+          </div>
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================
+         SCREEN 9 · IMPORT COURS
+         ==================================== -->
+    <div class="phone">
+      <div class="phone-label">09<strong>Importer un cours</strong></div>
+      <div class="phone-body">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-icons">
+              <svg viewBox="0 0 18 12" fill="currentColor"><path d="M1 8a7 7 0 0114 0v3H1V8z" opacity=".3"/><path d="M1 8a7 7 0 0114 0H1z"/></svg>
+              <svg viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="3" width="2" height="6" rx="1"/><rect x="4" y="2" width="2" height="8" rx="1"/><rect x="8" y="1" width="2" height="10" rx="1"/><rect x="12" y="0" width="2" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="20" height="10" rx="2"/><rect x="3" y="3" width="14" height="6" rx="1" fill="currentColor"/><rect x="22" y="4" width="1.5" height="4" rx=".5" fill="currentColor"/></svg>
+            </div>
+          </div>
+          <div class="app-content">
+            <div class="app-header">
+              <div>
+                <div style="font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; color: var(--ink); letter-spacing: -0.02em;">Importer un cours</div>
+                <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">L'IA génère tes flashcards</div>
+              </div>
+              <button class="icon-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </button>
+            </div>
+
+            <div class="scroll-area" style="padding-top: 8px;">
+              <div class="import-zone">
+                <div class="import-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </div>
+                <h4>Photo ou PDF de tes notes</h4>
+                <p>Prends en photo tes cours manuscrits ou importe un PDF. L'IA s'occupe du reste.</p>
+                <div class="import-cta">
+                  Appuyer pour importer
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </div>
+              </div>
+
+              <div style="text-align: center; font-size: 11px; color: var(--muted); margin: 6px 0 14px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;">— ou —</div>
+
+              <div class="import-method-row">
+                <div class="import-method">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  <span>PDF</span>
+                </div>
+                <div class="import-method">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                  <span>Texte</span>
+                </div>
+                <div class="import-method">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                  <span>Fichier</span>
+                </div>
+              </div>
+
+              <div class="ai-preview-card">
+                <div class="ai-preview-header">
+                  <div class="ai-spark-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z"/></svg>
+                  </div>
+                  <div class="ai-preview-title">L'IA va générer</div>
+                </div>
+                <div class="ai-feature-list">
+                  <div class="ai-feature">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Questions / réponses clés</span>
+                  </div>
+                  <div class="ai-feature">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Niveau de difficulté estimé</span>
+                  </div>
+                  <div class="ai-feature">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Classement dans les boîtes Leitner</span>
+                  </div>
+                  <div class="ai-feature">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Intégration au planning personnalisé</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="offline-banner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                <div class="offline-banner-text">
+                  <strong>Mode hors-ligne disponible</strong>
+                  Les flashcards déjà générées sont accessibles sans connexion (SQLite local).
+                </div>
+              </div>
+            </div>
+
+            <div class="bottom-nav">
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </div>
+                Accueil
+              </button>
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="14" rx="2"/><path d="M8 2h14v14"/></svg>
+                </div>
+                Réviser
+              </button>
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                Planning
+              </button>
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 010-5H6m12 0h1.5a2.5 2.5 0 010 5H18M6 4h12v7a6 6 0 01-12 0V4z"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+                </div>
+                Challenge
+              </button>
+              <button class="nav-item active">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                Cours
+              </button>
+            </div>
+          </div>
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================
+         SCREEN 10 · LOGIN (Connexion)
+         ==================================== -->
+    <div class="phone">
+      <div class="phone-label">10<strong>Connexion</strong></div>
+      <div class="phone-body">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-icons">
+              <svg viewBox="0 0 18 12" fill="currentColor"><path d="M1 8a7 7 0 0114 0v3H1V8z" opacity=".3"/><path d="M1 8a7 7 0 0114 0H1z"/></svg>
+              <svg viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="3" width="2" height="6" rx="1"/><rect x="4" y="2" width="2" height="8" rx="1"/><rect x="8" y="1" width="2" height="10" rx="1"/><rect x="12" y="0" width="2" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="20" height="10" rx="2"/><rect x="3" y="3" width="14" height="6" rx="1" fill="currentColor"/><rect x="22" y="4" width="1.5" height="4" rx=".5" fill="currentColor"/></svg>
+            </div>
+          </div>
+          <div class="app-content">
+            <div class="login-hero">
+              <div class="login-mark">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 6C14 6 10 14 10 22C10 30 14 38 24 42C34 38 38 30 38 22C38 14 34 6 24 6Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M24 12V42M16 18C20 20 22 22 24 24C26 22 28 20 32 18M16 28C20 28 22 28 24 28C26 28 28 28 32 28" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+                </svg>
+              </div>
+              <h1 class="auth-title">Bon retour, <em>étudiant</em></h1>
+              <p class="auth-sub">Connecte-toi pour reprendre tes révisions où tu les as laissées.</p>
+            </div>
+
+            <div class="auth-screen" style="padding-top: 8px;">
+              <div class="form-field">
+                <label class="form-label">Email</label>
+                <div class="form-input-wrap">
+                  <span class="form-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  </span>
+                  <input type="email" class="form-input" placeholder="marcel@univ.cm" value="marcel@univ.cm">
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label">Mot de passe</label>
+                <div class="form-input-wrap">
+                  <span class="form-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  </span>
+                  <input type="password" class="form-input" placeholder="••••••••" value="••••••••••">
+                  <button class="form-eye">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div style="display: flex; align-items: center; justify-content: space-between; margin: 6px 0 22px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <div class="check-box" style="width: 18px; height: 18px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <span style="font-size: 12px; color: var(--ink-soft); font-weight: 500;">Se souvenir de moi</span>
+                </div>
+                <a style="font-size: 12px; color: var(--violet); font-weight: 600; text-decoration: none;">Mot de passe oublié ?</a>
+              </div>
+
+              <button class="btn-primary">
+                Se connecter
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+              </button>
+
+              <div class="auth-divider">ou continuer avec</div>
+
+              <div style="display: flex; gap: 10px;">
+                <button class="btn-secondary" style="flex: 1;">
+                  <svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                  Google
+                </button>
+                <button class="btn-secondary" style="flex: 1;">
+                  <svg viewBox="0 0 24 24" fill="black" width="20" height="20"><path d="M17.05 12.04c-.03-3.16 2.58-4.67 2.7-4.74-1.47-2.15-3.76-2.45-4.57-2.48-1.94-.2-3.79 1.14-4.78 1.14-.99 0-2.51-1.11-4.13-1.08-2.13.03-4.09 1.24-5.18 3.14-2.21 3.83-.56 9.5 1.59 12.6 1.05 1.52 2.31 3.23 3.93 3.17 1.58-.06 2.18-1.02 4.09-1.02 1.9 0 2.45 1.02 4.13.99 1.71-.03 2.78-1.55 3.81-3.08 1.21-1.76 1.7-3.47 1.72-3.56-.04-.02-3.28-1.26-3.31-4.99zM13.97 3.05c.87-1.06 1.46-2.52 1.3-3.97-1.25.05-2.78.83-3.68 1.89-.81.94-1.52 2.43-1.33 3.85 1.4.11 2.83-.71 3.71-1.77z"/></svg>
+                  Apple
+                </button>
+              </div>
+
+              <div class="auth-footer">
+                Pas encore de compte ? <a>S'inscrire</a>
+              </div>
+            </div>
+          </div>
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================
+         SCREEN 11 · SIDEBAR PROFIL
+         ==================================== -->
+    <div class="phone">
+      <div class="phone-label">11<strong>Profil · Sidebar</strong></div>
+      <div class="phone-body">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+
+          <!-- Background app shows through -->
+          <div class="app-content" style="filter: blur(2px); pointer-events: none;">
+            <div class="app-header">
+              <div class="app-logo">Synapz<span class="dot"></span></div>
+              <div class="app-header-icons">
+                <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg></button>
+              </div>
+            </div>
+            <div class="scroll-area">
+              <div class="greeting-block">
+                <div class="hi">Bonjour, <em>Marcel</em></div>
+              </div>
+              <div class="stats-trio">
+                <div class="stat-card violet"><div class="stat-num">14</div><div class="stat-label">jours</div></div>
+                <div class="stat-card blue"><div class="stat-num">68%</div><div class="stat-label">réussite</div></div>
+                <div class="stat-card celadon"><div class="stat-num">247</div><div class="stat-label">cartes</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Overlay -->
+          <div class="sidebar-overlay"></div>
+
+          <!-- Drawer -->
+          <div class="sidebar-drawer">
+            <div class="sidebar-header">
+              <button class="sidebar-close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+
+              <div class="profile-block">
+                <div class="profile-avatar-big">
+                  M
+                  <div class="profile-avatar-edit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  </div>
+                </div>
+                <div>
+                  <div class="profile-name">Marcel Eyenga</div>
+                  <div class="profile-email">marcel@univ.cm</div>
+                </div>
+              </div>
+
+              <div class="profile-meta-pills">
+                <span class="profile-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31M14 9.3V1.99M8.5 2h7M14 9.3a6.5 6.5 0 11-4 0"/></svg>
+                  Sciences · L3
+                </span>
+                <span class="profile-pill">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"/></svg>
+                  14 jours
+                </span>
+              </div>
+            </div>
+
+            <div class="sidebar-content">
+              <div class="sidebar-stats">
+                <div class="sb-stat"><div class="sb-stat-num">247</div><div class="sb-stat-lab">Cartes</div></div>
+                <div class="sb-stat"><div class="sb-stat-num">68%</div><div class="sb-stat-lab">Réussite</div></div>
+                <div class="sb-stat"><div class="sb-stat-num">42h</div><div class="sb-stat-lab">Étude</div></div>
+              </div>
+
+              <div class="sb-section-title">Compte</div>
+              <div class="sb-menu">
+                <div class="sb-menu-item">
+                  <div class="sb-menu-ic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  </div>
+                  <div class="sb-menu-info">
+                    <div class="sb-menu-label">Modifier le profil</div>
+                    <div class="sb-menu-sub">Nom, email, photo</div>
+                  </div>
+                  <div class="sb-menu-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </div>
+                </div>
+                <div class="sb-menu-item">
+                  <div class="sb-menu-ic celadon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                  </div>
+                  <div class="sb-menu-info">
+                    <div class="sb-menu-label">Filière & niveau</div>
+                    <div class="sb-menu-sub">Sciences · L3 / M1</div>
+                  </div>
+                  <div class="sb-menu-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </div>
+                </div>
+                <div class="sb-menu-item">
+                  <div class="sb-menu-ic blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  </div>
+                  <div class="sb-menu-info">
+                    <div class="sb-menu-label">Sécurité</div>
+                    <div class="sb-menu-sub">Mot de passe, 2FA</div>
+                  </div>
+                  <div class="sb-menu-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sb-section-title">Préférences</div>
+              <div class="sb-menu">
+                <div class="sb-menu-item">
+                  <div class="sb-menu-ic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  </div>
+                  <div class="sb-menu-info">
+                    <div class="sb-menu-label">Notifications</div>
+                    <div class="sb-menu-sub">Rappels quotidiens</div>
+                  </div>
+                  <div class="sb-toggle"></div>
+                </div>
+                <div class="sb-menu-item">
+                  <div class="sb-menu-ic celadon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6m11-7h-6m-6 0H1"/></svg>
+                  </div>
+                  <div class="sb-menu-info">
+                    <div class="sb-menu-label">Mode sombre</div>
+                    <div class="sb-menu-sub">Désactivé</div>
+                  </div>
+                  <div class="sb-toggle off"></div>
+                </div>
+                <div class="sb-menu-item">
+                  <div class="sb-menu-ic warn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/></svg>
+                  </div>
+                  <div class="sb-menu-info">
+                    <div class="sb-menu-label">Mode hors-ligne</div>
+                    <div class="sb-menu-sub">Synchroniser plus tard</div>
+                  </div>
+                  <div class="sb-toggle"></div>
+                </div>
+              </div>
+
+              <div class="sb-section-title">Autre</div>
+              <div class="sb-menu">
+                <div class="sb-menu-item">
+                  <div class="sb-menu-ic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  </div>
+                  <div class="sb-menu-info">
+                    <div class="sb-menu-label">Aide & support</div>
+                  </div>
+                  <div class="sb-menu-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </div>
+                </div>
+                <div class="sb-menu-item">
+                  <div class="sb-menu-ic err">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                  </div>
+                  <div class="sb-menu-info">
+                    <div class="sb-menu-label" style="color: var(--err-text);">Se déconnecter</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="text-align: center; font-size: 10px; color: var(--muted); margin-top: 14px;">
+                Synapz · v 1.0.0
+              </div>
+            </div>
+          </div>
+
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================
+         SCREEN 12 · SESSION RESULTS
+         ==================================== -->
+    <div class="phone">
+      <div class="phone-label">12<strong>Résultats de session</strong></div>
+      <div class="phone-body">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="results-bg">
+            <div class="results-content">
+              <div class="results-top">
+                <div class="results-celebrate">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                </div>
+                <div class="results-title">Session <em>terminée</em></div>
+                <div class="results-sub">Bravo Marcel ! Tu as révisé 12 cartes de Biochimie en 18 minutes.</div>
+              </div>
+
+              <div class="results-score-card">
+                <div class="results-score-row">
+                  <div class="results-score-num">9<small> / 12</small></div>
+                  <div class="results-score-tag">+ 75 XP</div>
+                </div>
+                <div class="results-score-label">Taux de maîtrise · Biochimie</div>
+                <div class="results-score-bar">
+                  <div class="results-score-bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="results-stats-grid">
+                <div class="results-stat">
+                  <div class="results-stat-ic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div class="results-stat-num">9</div>
+                  <div class="results-stat-lab">Cartes correctes</div>
+                </div>
+                <div class="results-stat">
+                  <div class="results-stat-ic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  </div>
+                  <div class="results-stat-num">1<small style="font-size: 13px; color: rgba(255,255,255,0.5);">m 28</small></div>
+                  <div class="results-stat-lab">Temps moyen</div>
+                </div>
+                <div class="results-stat">
+                  <div class="results-stat-ic">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"/></svg>
+                  </div>
+                  <div class="results-stat-num">15<small style="font-size: 13px; color: rgba(255,255,255,0.5);">j</small></div>
+                  <div class="results-stat-lab">Streak prolongé</div>
+                </div>
+                <div class="results-stat">
+                  <div class="results-stat-ic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+                  </div>
+                  <div class="results-stat-num">+ 4<small style="font-size: 13px; color: rgba(255,255,255,0.5);">%</small></div>
+                  <div class="results-stat-lab">Maîtrise globale</div>
+                </div>
+              </div>
+
+              <div class="results-next">
+                <div class="results-next-ic">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <div class="results-next-text">
+                  Prochaine session : <strong>demain 9h</strong> · Physiologie<br>
+                  8 cartes + 3 reportées
+                </div>
+              </div>
+
+              <div class="results-actions">
+                <button class="results-btn-primary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                  Retour à l'accueil
+                </button>
+                <button class="results-btn-ghost">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="home-indicator" style="background: rgba(255,255,255,0.4);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================
+         SCREEN 13 · NOTIFICATIONS
+         ==================================== -->
+    <div class="phone">
+      <div class="phone-label">13<strong>Notifications</strong></div>
+      <div class="phone-body">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-icons">
+              <svg viewBox="0 0 18 12" fill="currentColor"><path d="M1 8a7 7 0 0114 0v3H1V8z" opacity=".3"/><path d="M1 8a7 7 0 0114 0H1z"/></svg>
+              <svg viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="3" width="2" height="6" rx="1"/><rect x="4" y="2" width="2" height="8" rx="1"/><rect x="8" y="1" width="2" height="10" rx="1"/><rect x="12" y="0" width="2" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="20" height="10" rx="2"/><rect x="3" y="3" width="14" height="6" rx="1" fill="currentColor"/><rect x="22" y="4" width="1.5" height="4" rx=".5" fill="currentColor"/></svg>
+            </div>
+          </div>
+          <div class="app-content">
+            <div class="app-header">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <button class="icon-btn" style="width: 36px; height: 36px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <div>
+                  <div style="font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; color: var(--ink); letter-spacing: -0.02em;">Notifications</div>
+                  <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">3 nouvelles</div>
+                </div>
+              </div>
+              <button class="icon-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+            </div>
+
+            <div class="notif-filter-bar">
+              <div class="notif-filter active">Toutes <span class="count">3</span></div>
+              <div class="notif-filter">Rappels</div>
+              <div class="notif-filter">Challenges <span class="count">1</span></div>
+              <div class="notif-filter">Système</div>
+            </div>
+
+            <div class="scroll-area" style="padding-top: 0;">
+              <div class="notif-group-label">Aujourd'hui</div>
+
+              <div class="notif-item unread">
+                <div class="notif-ic challenge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 010-5H6m12 0h1.5a2.5 2.5 0 010 5H18M6 4h12v7a6 6 0 01-12 0V4z"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+                </div>
+                <div class="notif-body">
+                  <div class="notif-title"><strong>Laure E.</strong> t'invite à un challenge</div>
+                  <div class="notif-desc">Code SYN-9K2P · Biochimie · 5 questions</div>
+                  <div class="notif-cta">
+                    <button class="notif-cta-btn">Rejoindre</button>
+                    <button class="notif-cta-btn ghost">Plus tard</button>
+                  </div>
+                  <div class="notif-time">il y a 12 min</div>
+                </div>
+              </div>
+
+              <div class="notif-item unread">
+                <div class="notif-ic win">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                </div>
+                <div class="notif-body">
+                  <div class="notif-title">Streak prolongé · <strong>14 jours</strong> !</div>
+                  <div class="notif-desc">Continue comme ça, tu es au top de ta forme.</div>
+                  <div class="notif-time">il y a 1 h</div>
+                </div>
+              </div>
+
+              <div class="notif-item unread">
+                <div class="notif-ic review">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="14" rx="2"/><path d="M8 2h14v14"/></svg>
+                </div>
+                <div class="notif-body">
+                  <div class="notif-title">12 cartes t'attendent</div>
+                  <div class="notif-desc">Ta session quotidienne de Biochimie est prête.</div>
+                  <div class="notif-time">il y a 2 h</div>
+                </div>
+              </div>
+
+              <div class="notif-group-label">Hier</div>
+
+              <div class="notif-item">
+                <div class="notif-ic warn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <div class="notif-body">
+                  <div class="notif-title">Examen Biochimie dans <strong>6 jours</strong></div>
+                  <div class="notif-desc">Synapz a renforcé ton planning de révision.</div>
+                  <div class="notif-time">hier 18:42</div>
+                </div>
+              </div>
+
+              <div class="notif-item">
+                <div class="notif-ic review">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="6" x2="12" y2="12"/><polyline points="16 14 12 12 12 6"/></svg>
+                </div>
+                <div class="notif-body">
+                  <div class="notif-title">Session du matin terminée</div>
+                  <div class="notif-desc">9/12 cartes correctes · +75 XP</div>
+                  <div class="notif-time">hier 09:18</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bottom-nav">
+              <button class="nav-item active">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </div>
+                Accueil
+              </button>
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="14" rx="2"/><path d="M8 2h14v14"/></svg>
+                </div>
+                Réviser
+              </button>
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                Planning
+              </button>
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 010-5H6m12 0h1.5a2.5 2.5 0 010 5H18M6 4h12v7a6 6 0 01-12 0V4z"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+                </div>
+                Challenge
+              </button>
+              <button class="nav-item">
+                <div class="nav-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                Cours
+              </button>
+            </div>
+          </div>
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================
+         SCREEN 14 · DÉTAIL MATIÈRE
+         ==================================== -->
+    <div class="phone">
+      <div class="phone-label">14<strong>Détail matière · Biochimie</strong></div>
+      <div class="phone-body">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar" style="color: white;">
+            <span>9:41</span>
+            <div class="status-icons">
+              <svg viewBox="0 0 18 12" fill="currentColor"><path d="M1 8a7 7 0 0114 0v3H1V8z" opacity=".3"/><path d="M1 8a7 7 0 0114 0H1z"/></svg>
+              <svg viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="3" width="2" height="6" rx="1"/><rect x="4" y="2" width="2" height="8" rx="1"/><rect x="8" y="1" width="2" height="10" rx="1"/><rect x="12" y="0" width="2" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="1" width="20" height="10" rx="2"/><rect x="3" y="3" width="14" height="6" rx="1" fill="currentColor"/><rect x="22" y="4" width="1.5" height="4" rx=".5" fill="currentColor"/></svg>
+            </div>
+          </div>
+          <div class="app-content" style="padding-top: 0;">
+            <div class="subject-hero">
+              <div class="subject-hero-top">
+                <button class="subject-back">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <div class="subject-actions">
+                  <button class="subject-back">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="14.31 8 20.05 17.94"/><polygon points="9.69 8 21.17 8"/><polygon points="7.38 12 13.12 2.06"/><polygon points="9.69 16 3.95 6.06"/><polygon points="14.31 16 2.83 16"/><polygon points="16.62 12 10.88 21.94"/></svg>
+                  </button>
+                  <button class="subject-back">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="subject-title-block">
+                <div class="subject-mini-ic">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31M14 9.3V1.99M8.5 2h7M14 9.3a6.5 6.5 0 11-4 0M5.52 16h12.96"/></svg>
+                </div>
+                <div class="subject-h1">Biochimie</div>
+                <div class="subject-h-sub">42 cartes · 4 chapitres · Boîte moyenne 3</div>
+              </div>
+
+              <div class="subject-mastery-row">
+                <span>Maîtrise globale</span>
+                <span class="subject-mastery-pct">78%</span>
+              </div>
+              <div class="subject-mastery-bar">
+                <div class="subject-mastery-fill"></div>
+              </div>
+            </div>
+
+            <div style="padding: 0 20px 24px;">
+              <div class="card-block-title" style="margin-bottom: 12px;">
+                <h4>Boîtes Leitner</h4>
+                <span class="meta">Répartition</span>
+              </div>
+              <div class="leitner-boxes">
+                <div class="leitner-box">
+                  <div class="box-bar" style="height: 28px; background: var(--err-bg);"></div>
+                  <div class="box-num">3</div>
+                  <div class="box-lab">Box 1</div>
+                </div>
+                <div class="leitner-box">
+                  <div class="box-bar" style="height: 38px; background: var(--warn-bg);"></div>
+                  <div class="box-num">5</div>
+                  <div class="box-lab">Box 2</div>
+                </div>
+                <div class="leitner-box">
+                  <div class="box-bar" style="height: 60px; background: var(--blue-soft);"></div>
+                  <div class="box-num">12</div>
+                  <div class="box-lab">Box 3</div>
+                </div>
+                <div class="leitner-box">
+                  <div class="box-bar" style="height: 70px; background: var(--celadon-soft);"></div>
+                  <div class="box-num">14</div>
+                  <div class="box-lab">Box 4</div>
+                </div>
+                <div class="leitner-box">
+                  <div class="box-bar" style="height: 44px; background: linear-gradient(180deg, var(--celadon) 0%, var(--celadon-deep) 100%);"></div>
+                  <div class="box-num">8</div>
+                  <div class="box-lab">Box 5</div>
+                </div>
+              </div>
+
+              <div class="card-block-title" style="margin-bottom: 12px;">
+                <h4>Chapitres</h4>
+                <span class="meta">4 chapitres</span>
+              </div>
+              <div class="subject-chapter-list">
+                <div class="chapter-row">
+                  <div class="chapter-bullet">1</div>
+                  <div class="chapter-info">
+                    <div class="chapter-name">Glycolyse</div>
+                    <div class="chapter-meta">12 cartes · Maîtrisé</div>
+                  </div>
+                  <div class="chapter-mastery">92%</div>
+                </div>
+                <div class="chapter-row">
+                  <div class="chapter-bullet">2</div>
+                  <div class="chapter-info">
+                    <div class="chapter-name">Cycle de Krebs</div>
+                    <div class="chapter-meta">10 cartes · En cours</div>
+                  </div>
+                  <div class="chapter-mastery" style="color: var(--blue);">68%</div>
+                </div>
+                <div class="chapter-row">
+                  <div class="chapter-bullet">3</div>
+                  <div class="chapter-info">
+                    <div class="chapter-name">Chaîne respiratoire</div>
+                    <div class="chapter-meta">14 cartes · En cours</div>
+                  </div>
+                  <div class="chapter-mastery" style="color: var(--violet);">54%</div>
+                </div>
+                <div class="chapter-row">
+                  <div class="chapter-bullet">4</div>
+                  <div class="chapter-info">
+                    <div class="chapter-name">Métabolisme lipidique</div>
+                    <div class="chapter-meta">6 cartes · À démarrer</div>
+                  </div>
+                  <div class="chapter-mastery" style="color: var(--muted);">— %</div>
+                </div>
+              </div>
+
+              <button class="btn-primary" style="margin-top: 20px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Réviser cette matière
+              </button>
+            </div>
+          </div>
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================
+         SCREEN 15 · CHALLENGE LIVE
+         ==================================== -->
+    <div class="phone">
+      <div class="phone-label">15<strong>Challenge · En direct</strong></div>
+      <div class="phone-body">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="live-bg">
+            <div class="live-content">
+              <div class="live-top-bar">
+                <div class="live-room">SALLE · <strong>SYN-4F7K</strong></div>
+                <button class="live-leave">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  Quitter
+                </button>
+              </div>
+
+              <div class="live-question-num">
+                <div class="qnum">QUESTION 3 / 5</div>
+              </div>
+
+              <div class="live-timer-circle">
+                <svg viewBox="0 0 110 110">
+                  <circle cx="55" cy="55" r="50" class="timer-track"/>
+                  <circle cx="55" cy="55" r="50" class="timer-progress"/>
+                </svg>
+                <div class="live-timer-num">12<small>s</small></div>
+              </div>
+
+              <div class="live-question-card">
+                <div class="live-q-text">Quel ion traverse la membrane lors de la phase de dépolarisation du potentiel d'action ?</div>
+              </div>
+
+              <div class="live-opts-grid">
+                <button class="live-opt">
+                  <div class="live-opt-letter">A</div>
+                  <span>Potassium (K⁺) sortant</span>
+                </button>
+                <button class="live-opt selected">
+                  <div class="live-opt-letter">B</div>
+                  <span>Sodium (Na⁺) entrant</span>
+                </button>
+                <button class="live-opt">
+                  <div class="live-opt-letter">C</div>
+                  <span>Calcium (Ca²⁺) sortant</span>
+                </button>
+                <button class="live-opt">
+                  <div class="live-opt-letter">D</div>
+                  <span>Chlore (Cl⁻) entrant</span>
+                </button>
+              </div>
+
+              <div class="live-mini-leaderboard">
+                <div class="live-leaderboard-title">Classement · 3/8 joueurs</div>
+                <div class="live-player you">
+                  <div class="live-player-rank">1</div>
+                  <div class="live-player-name">Toi · Marcel</div>
+                  <div class="live-player-pts">240</div>
+                </div>
+                <div class="live-player">
+                  <div class="live-player-rank">2</div>
+                  <div class="live-player-name">Laure E.</div>
+                  <div class="live-player-pts">210</div>
+                </div>
+                <div class="live-player">
+                  <div class="live-player-rank">3</div>
+                  <div class="live-player-name">Kwame A.</div>
+                  <div class="live-player-pts">185</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="home-indicator" style="background: rgba(255,255,255,0.4);"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Generate heatmap on dashboard
+  const heatmap = document.getElementById('heatmap');
+  if (heatmap) {
+    const levels = [0,0,1,0,1,2,1,0,0,2,3,2,1,3,4,3,2,1,2,3,
+                    4,3,2,4,3,2,0,1,2,1,0,1,2,3,2,1,2,1,0,1,
+                    3,2,4,3,2,1,2,3,2,1,0,1,2,3,4,3,2,1,2,1,
+                    0,1,2,3,2,1,2,3,4,3,2,1,0,1,2,3,2,1,2,3,
+                    4,3,2,1,2,1,0,1,2,3,4,3,2,1,0,1,2,3,2,1,
+                    0,1,2,3,4,3,2,1,2,3,4,3,2,1,0,1,2,3,2,1,
+                    0,1,2,3,4,3,2,1,0,1,2,3,4,3,2,1,0,1,2,3];
+    levels.forEach(l => {
+      const cell = document.createElement('div');
+      cell.className = 'hm-cell hm-' + l;
+      heatmap.appendChild(cell);
+    });
+  }
+</script>
+
+</body>
+</html>
